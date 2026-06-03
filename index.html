@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VerdeShop — Tu tienda online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #ffffff;
+    --green: #5cb85c;
+    --green-light: #e8f5e8;
+    --green-mid: #a8d8a8;
+    --green-dark: #3a8a3a;
+    --black: #111111;
+    --gray: #6b6b6b;
+    --gray-light: #f4f4f4;
+    --border: #e0e0e0;
+    --shadow: 0 2px 16px rgba(0,0,0,0.07);
+    --shadow-hover: 0 8px 32px rgba(0,0,0,0.13);
+    --radius: 12px;
+    --transition: 0.22s cubic-bezier(.4,0,.2,1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    border-bottom: 1.5px solid var(--border);
+    padding: 0 40px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--black);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+  }
+
+  .logo span { color: var(--green); }
+
+  .search-bar {
+    flex: 1;
+    max-width: 420px;
+    position: relative;
+  }
+
+  .search-bar input {
+    width: 100%;
+    padding: 10px 18px 10px 44px;
+    border: 1.5px solid var(--border);
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    background: var(--gray-light);
+    color: var(--black);
+    outline: none;
+    transition: border-color var(--transition), background var(--transition);
+  }
+
+  .search-bar input:focus {
+    border-color: var(--green);
+    background: var(--white);
+  }
+
+  .search-bar svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray);
+    pointer-events: none;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .btn-admin {
+    padding: 8px 18px;
+    border: 1.5px solid var(--black);
+    background: transparent;
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background var(--transition), color var(--transition);
+    letter-spacing: 0.3px;
+  }
+
+  .btn-admin:hover {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--green-light);
+    padding: 64px 40px 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 340px;
+    height: 340px;
+    background: radial-gradient(circle, var(--green-mid) 0%, transparent 70%);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .hero-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--black);
+    margin-bottom: 16px;
+    max-width: 520px;
+  }
+
+  .hero-text h1 em {
+    font-style: normal;
+    color: var(--green-dark);
+  }
+
+  .hero-text p {
+    color: var(--gray);
+    font-size: 1rem;
+    font-weight: 400;
+    max-width: 400px;
+    line-height: 1.6;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    flex-shrink: 0;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--green-dark);
+  }
+
+  .stat span {
+    font-size: 0.8rem;
+    color: var(--gray);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── CATEGORIES ── */
+  .section {
+    padding: 48px 40px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1.5px;
+    background: var(--border);
+  }
+
+  .categories-strip {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+
+  .cat-pill {
+    padding: 7px 18px;
+    border-radius: 50px;
+    border: 1.5px solid var(--border);
+    background: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--gray);
+    cursor: pointer;
+    transition: all var(--transition);
+    white-space: nowrap;
+  }
+
+  .cat-pill:hover { border-color: var(--green); color: var(--green-dark); }
+
+  .cat-pill.active {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  /* ── PRODUCT GRID ── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 24px;
+  }
+
+  .product-card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
+    display: flex;
+    flex-direction: column;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .product-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-3px);
+    border-color: var(--green-mid);
+  }
+
+  .product-img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background: var(--green-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    color: var(--green-dark);
+    flex-shrink: 0;
+  }
+
+  .product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-info {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .product-category {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--green-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .product-name {
+    font-size: 0.97rem;
+    font-weight: 600;
+    color: var(--black);
+    line-height: 1.35;
+  }
+
+  .product-desc {
+    font-size: 0.82rem;
+    color: var(--gray);
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .product-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--black);
+  }
+
+  .product-badge {
+    padding: 4px 10px;
+    border-radius: 50px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: var(--green-light);
+    color: var(--green-dark);
+  }
+
+  .product-badge.out { background: #fef2f2; color: #dc2626; }
+
+  /* ── EMPTY STATE ── */
+  .empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--gray);
+    grid-column: 1/-1;
+  }
+
+  .empty-state .icon { font-size: 3rem; margin-bottom: 16px; }
+  .empty-state p { font-size: 1rem; }
+
+  /* ── PRODUCT MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(3px);
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--white);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.2);
+    animation: scaleIn 0.25s cubic-bezier(.4,0,.2,1);
+  }
+
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.94); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  .modal-img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: var(--green-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    border-radius: 20px 20px 0 0;
+    overflow: hidden;
+  }
+
+  .modal-img img { width: 100%; height: 100%; object-fit: cover; }
+
+  .modal-body { padding: 28px; }
+
+  .modal-cat {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--green-dark);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .modal-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+
+  .modal-desc {
+    color: var(--gray);
+    font-size: 0.93rem;
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .modal-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--black);
+    margin-bottom: 20px;
+  }
+
+  .btn-contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    background: #25D366;
+    color: var(--white);
+    border: none;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background var(--transition), transform var(--transition);
+    width: 100%;
+    justify-content: center;
+  }
+
+  .btn-contact:hover { background: #1ebe5a; transform: translateY(-1px); }
+
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--white);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    box-shadow: var(--shadow);
+    z-index: 10;
+    transition: background var(--transition);
+  }
+
+  .modal-close:hover { background: var(--gray-light); }
+
+  .modal-wrapper { position: relative; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    color: var(--white);
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+  }
+
+  footer .logo { color: var(--white); }
+  footer .logo span { color: var(--green); }
+
+  footer p {
+    font-size: 0.82rem;
+    color: #888;
+  }
+
+  /* ── LOADING ── */
+  .loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px;
+    grid-column: 1/-1;
+  }
+
+  .spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid var(--green-light);
+    border-top-color: var(--green);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    header { padding: 0 20px; }
+    .hero { padding: 40px 20px; flex-direction: column; }
+    .hero-stats { justify-content: center; }
+    .section { padding: 32px 20px; }
+    footer { padding: 32px 20px; flex-direction: column; text-align: center; }
+  }
+
+  @media (max-width: 480px) {
+    .search-bar { display: none; }
+    .products-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html">Verde<span>Shop</span></a>
+  <div class="search-bar">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="searchInput" placeholder="Buscar productos…" oninput="filterProducts()">
+  </div>
+  <div class="header-actions">
+    <a class="btn-admin" href="admin.html">⚙ Admin</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>Todo lo que <em>necesitas</em>,<br>en un solo lugar.</h1>
+    <p>Hogar, tecnología, moda y más. Calidad garantizada y entrega directa.</p>
+  </div>
+  <div class="hero-stats" id="heroStats">
+    <div class="stat"><strong id="statProducts">—</strong><span>Productos</span></div>
+    <div class="stat"><strong id="statCategories">—</strong><span>Categorías</span></div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section">
+  <h2 class="section-title">Catálogo</h2>
+  <div class="categories-strip" id="categoriesStrip"></div>
+  <div class="products-grid" id="productsGrid">
+    <div class="loading"><div class="spinner"></div></div>
+  </div>
+</section>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal" onclick="closeModal(event)">
+  <div class="modal-wrapper">
+    <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    <div class="modal" id="modalContent"></div>
+  </div>
+</div>
+
+<footer>
+  <a class="logo" href="#">Verde<span>Shop</span></a>
+  <p>© 2025 VerdeShop. Todos los derechos reservados.</p>
+  <p id="footerContact"></p>
+</footer>
+
+<script>
+// ── CONFIG ──────────────────────────────────────────────────
+// Edita esto con tu repo de GitHub y número de WhatsApp
+const CONFIG = {
+  // Si usas GitHub API: "usuario/nombre-repo"
+  // Si usas archivos locales, deja en blanco y coloca los JSON en la misma carpeta
+  githubRepo: "",           // ej: "miusuario/mi-tienda"
+  githubBranch: "main",
+  whatsapp: "5355555555",   // Tu número de WhatsApp (sin +)
+  storeName: "VerdeShop",
+};
+
+// ── DATA ─────────────────────────────────────────────────────
+let allProducts = [];
+let allCategories = [];
+let activeCategory = "all";
+let searchQuery = "";
+
+// Datos de ejemplo para cuando no hay repo configurado
+const DEMO_DATA = {
+  categories: [
+    { id: "hogar",  name: "Hogar",       icon: "🏠" },
+    { id: "tech",   name: "Tecnología",  icon: "💻" },
+    { id: "ropa",   name: "Ropa",        icon: "👗" },
+    { id: "aseo",   name: "Aseo",        icon: "🧴" },
+  ],
+  products: [
+    { id:1, name:"Juego de sábanas Premium", category:"hogar", price:24.99, currency:"USD", description:"Juego de sábanas de algodón 100%, suave y fresco. Disponible en varios colores.", available:true, emoji:"🛏️" },
+    { id:2, name:"Auriculares Bluetooth", category:"tech", price:39.99, currency:"USD", description:"Auriculares inalámbricos con cancelación de ruido y 20h de batería.", available:true, emoji:"🎧" },
+    { id:3, name:"Camiseta de algodón", category:"ropa", price:12.50, currency:"USD", description:"Camiseta básica de algodón pre-lavado. Tallas S, M, L, XL.", available:true, emoji:"👕" },
+    { id:4, name:"Gel de ducha 500ml", category:"aseo", price:5.99, currency:"USD", description:"Gel de ducha hidratante con aroma a coco y vitamina E.", available:true, emoji:"🧴" },
+    { id:5, name:"Lámpara LED de escritorio", category:"hogar", price:18.00, currency:"USD", description:"Lámpara LED con brillo ajustable y puerto USB para cargar dispositivos.", available:true, emoji:"💡" },
+    { id:6, name:"Cable USB-C 2m", category:"tech", price:7.99, currency:"USD", description:"Cable USB-C trenzado, carga rápida 65W, compatible con todos los dispositivos.", available:false, emoji:"🔌" },
+    { id:7, name:"Pantalón jogger", category:"ropa", price:21.00, currency:"USD", description:"Pantalón jogger de algodón con bolsillos laterales. Cómodo y versátil.", available:true, emoji:"👖" },
+    { id:8, name:"Kit higiene dental", category:"aseo", price:8.50, currency:"USD", description:"Kit completo: cepillo, pasta dental y hilo dental. Calidad profesional.", available:true, emoji:"🪥" },
+  ]
+};
+
+// ── LOAD DATA ─────────────────────────────────────────────────
+async function loadData() {
+  try {
+    if (CONFIG.githubRepo) {
+      const base = `https://raw.githubusercontent.com/${CONFIG.githubRepo}/${CONFIG.githubBranch}/data`;
+      const [catRes, prodRes] = await Promise.all([
+        fetch(`${base}/categories.json`),
+        fetch(`${base}/products.json`)
+      ]);
+      allCategories = await catRes.json();
+      allProducts   = await prodRes.json();
+    } else {
+      // Demo data
+      allCategories = DEMO_DATA.categories;
+      allProducts   = DEMO_DATA.products;
+    }
+  } catch (e) {
+    allCategories = DEMO_DATA.categories;
+    allProducts   = DEMO_DATA.products;
+  }
+  renderAll();
+}
+
+// ── RENDER ────────────────────────────────────────────────────
+function renderAll() {
+  // Stats
+  document.getElementById("statProducts").textContent = allProducts.filter(p=>p.available).length;
+  document.getElementById("statCategories").textContent = allCategories.length;
+
+  // Category pills
+  const strip = document.getElementById("categoriesStrip");
+  strip.innerHTML = `<button class="cat-pill active" onclick="setCategory('all', this)">Todos</button>`;
+  allCategories.forEach(c => {
+    strip.innerHTML += `<button class="cat-pill" onclick="setCategory('${c.id}', this)">${c.icon || ''} ${c.name}</button>`;
+  });
+
+  renderProducts();
+
+  // Footer
+  if (CONFIG.whatsapp)
+    document.getElementById("footerContact").textContent = `📲 WhatsApp: +${CONFIG.whatsapp}`;
+}
+
+function setCategory(id, el) {
+  activeCategory = id;
+  document.querySelectorAll(".cat-pill").forEach(p => p.classList.remove("active"));
+  el.classList.add("active");
+  renderProducts();
+}
+
+function filterProducts() {
+  searchQuery = document.getElementById("searchInput").value.toLowerCase();
+  renderProducts();
+}
+
+function renderProducts() {
+  const grid = document.getElementById("productsGrid");
+  let filtered = allProducts.filter(p => {
+    const matchCat  = activeCategory === "all" || p.category === activeCategory;
+    const matchText = !searchQuery ||
+      p.name.toLowerCase().includes(searchQuery) ||
+      (p.description||"").toLowerCase().includes(searchQuery);
+    return matchCat && matchText;
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="empty-state"><div class="icon">🔍</div><p>No se encontraron productos.</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((p, i) => {
+    const cat = allCategories.find(c => c.id === p.category) || {};
+    const imgHtml = p.image
+      ? `<img src="${p.image}" alt="${p.name}" loading="lazy">`
+      : (p.emoji || cat.icon || "📦");
+    return `
+      <div class="product-card" onclick="openModal(${p.id})" style="animation-delay:${i*0.04}s">
+        <div class="product-img">${p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy">` : (p.emoji || cat.icon || '📦')}</div>
+        <div class="product-info">
+          <div class="product-category">${cat.name || p.category}</div>
+          <div class="product-name">${p.name}</div>
+          <div class="product-desc">${p.description || ""}</div>
+          <div class="product-footer">
+            <span class="product-price">${p.currency || '$'}${Number(p.price).toFixed(2)}</span>
+            <span class="product-badge ${p.available ? '' : 'out'}">${p.available ? 'Disponible' : 'Agotado'}</span>
+          </div>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+// ── MODAL ─────────────────────────────────────────────────────
+function openModal(id) {
+  const p = allProducts.find(x => x.id === id);
+  if (!p) return;
+  const cat = allCategories.find(c => c.id === p.category) || {};
+  const text = encodeURIComponent(`Hola, estoy interesado/a en: *${p.name}* ($${p.price}). ¿Está disponible?`);
+
+  document.getElementById("modalContent").innerHTML = `
+    <div class="modal-img">${p.image ? `<img src="${p.image}" alt="${p.name}">` : (p.emoji || cat.icon || '📦')}</div>
+    <div class="modal-body">
+      <div class="modal-cat">${cat.icon || ''} ${cat.name || p.category}</div>
+      <div class="modal-name">${p.name}</div>
+      <div class="modal-desc">${p.description || "Sin descripción."}</div>
+      <div class="modal-price">${p.currency || '$'}${Number(p.price).toFixed(2)}</div>
+      ${p.available && CONFIG.whatsapp
+        ? `<a class="btn-contact" href="https://wa.me/${CONFIG.whatsapp}?text=${text}" target="_blank">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Consultar por WhatsApp
+           </a>`
+        : `<div style="padding:12px;background:var(--gray-light);border-radius:8px;font-size:.85rem;color:var(--gray);text-align:center;">
+             ${p.available ? 'Contáctanos para adquirir este producto.' : '⚠️ Producto agotado por el momento.'}
+           </div>`
+      }
+    </div>`;
+
+  document.getElementById("productModal").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById("productModal")) closeModalBtn();
+}
+
+function closeModalBtn() {
+  document.getElementById("productModal").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModalBtn(); });
+
+// ── INIT ──────────────────────────────────────────────────────
+loadData();
+</script>
+</body>
+</html>

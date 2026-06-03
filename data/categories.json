@@ -1,0 +1,6 @@
+[
+  { "id": "hogar",  "name": "Hogar",      "icon": "🏠" },
+  { "id": "tech",   "name": "Tecnología", "icon": "💻" },
+  { "id": "ropa",   "name": "Ropa",       "icon": "👗" },
+  { "id": "aseo",   "name": "Aseo",       "icon": "🧴" }
+]

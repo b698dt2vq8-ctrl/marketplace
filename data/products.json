@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "name": "Juego de sábanas Premium",
+    "category": "hogar",
+    "price": 24.99,
+    "currency": "$",
+    "description": "Juego de sábanas de algodón 100%, suave y fresco. Disponible en varios colores.",
+    "emoji": "🛏️",
+    "image": "",
+    "available": true
+  },
+  {
+    "id": 2,
+    "name": "Auriculares Bluetooth",
+    "category": "tech",
+    "price": 39.99,
+    "currency": "$",
+    "description": "Auriculares inalámbricos con cancelación de ruido y 20h de batería.",
+    "emoji": "🎧",
+    "image": "",
+    "available": true
+  },
+  {
+    "id": 3,
+    "name": "Camiseta de algodón",
+    "category": "ropa",
+    "price": 12.50,
+    "currency": "$",
+    "description": "Camiseta básica de algodón pre-lavado. Tallas S, M, L, XL.",
+    "emoji": "👕",
+    "image": "",
+    "available": true
+  },
+  {
+    "id": 4,
+    "name": "Gel de ducha 500ml",
+    "category": "aseo",
+    "price": 5.99,
+    "currency": "$",
+    "description": "Gel de ducha hidratante con aroma a coco y vitamina E.",
+    "emoji": "🧴",
+    "image": "",
+    "available": true
+  },
+  {
+    "id": 5,
+    "name": "Lámpara LED de escritorio",
+    "category": "hogar",
+    "price": 18.00,
+    "currency": "$",
+    "description": "Lámpara LED con brillo ajustable y puerto USB para cargar dispositivos.",
+    "emoji": "💡",
+    "image": "",
+    "available": true
+  },
+  {
+    "id": 6,
+    "name": "Cable USB-C 2m",
+    "category": "tech",
+    "price": 7.99,
+    "currency": "$",
+    "description": "Cable USB-C trenzado, carga rápida 65W, compatible con todos los dispositivos.",
+    "emoji": "🔌",
+    "image": "",
+    "available": false
+  },
+  {
+    "id": 7,
+    "name": "Pantalón jogger",
+    "category": "ropa",
+    "price": 21.00,
+    "currency": "$",
+    "description": "Pantalón jogger de algodón con bolsillos laterales. Cómodo y versátil.",
+    "emoji": "👖",
+    "image": "",
+    "available": true
+  },
+  {
+    "id": 8,
+    "name": "Kit higiene dental",
+    "category": "aseo",
+    "price": 8.50,
+    "currency": "$",
+    "description": "Kit completo: cepillo, pasta dental y hilo dental. Calidad profesional.",
+    "emoji": "🪥",
+    "image": "",
+    "available": true
+  }
+]
